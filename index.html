@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ma. Michaella Capio | Remote Operations & Property Support</title>
+
+<meta name="description"
+content="Ma. Michaella Capio — Remote Property Management, Administrative, Healthcare and Customer Support Specialist.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+    --black: #090a0c;
+    --dark: #111318;
+    --navy: #111b2d;
+    --cream: #f5f5f7;
+    --white: #ffffff;
+    --gold: #b79a63;
+    --gold-light: #d9c49b;
+    --gray: #77777d;
+    --light-gray: #e8e8eb;
+
+    --radius: 28px;
+    --max: 1180px;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: min(var(--max), 90%);
+    margin: auto;
+}
+
+section {
+    padding: 140px 0;
+}
+
+.serif {
+    font-family: "DM Serif Display", serif;
+    font-weight: 400;
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.gradient {
+    background: linear-gradient(
+        110deg,
+        #17181b,
+        #72644e,
+        #b79a63
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+/* =========================================================
+   NAV
+========================================================= */
+
+.nav {
+    position: fixed;
+    z-index: 1000;
+
+    top: 14px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(980px, 92%);
+
+    background: rgba(255,255,255,.76);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255,255,255,.8);
+
+    border-radius: 100px;
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,.07);
+}
+
+.nav-inner {
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 10px 0 22px;
+}
+
+.logo {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 26px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nav-links a {
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-button {
+    background: var(--black);
+    color: white;
+
+    padding: 11px 18px;
+
+    border-radius: 100px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding-top: 120px;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(183,154,99,.14),
+            transparent 30%
+        ),
+        var(--cream);
+}
+
+.hero-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.05fr .95fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(4rem, 7vw, 7rem);
+
+    line-height: .9;
+
+    letter-spacing: -.07em;
+
+    margin-bottom: 30px;
+}
+
+.hero-description {
+    color: var(--gray);
+
+    max-width: 590px;
+
+    font-size: 18px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 23px;
+
+    border-radius: 100px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-dark {
+    background: var(--black);
+    color: white;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.15);
+}
+
+.btn-light {
+    background: white;
+
+    border: 1px solid var(--light-gray);
+}
+
+
+/* =========================================================
+   PHOTO
+========================================================= */
+
+.photo-wrap {
+    position: relative;
+
+    max-width: 520px;
+
+    margin-left: auto;
+}
+
+.photo-card {
+    background: #ddd9d1;
+
+    border-radius: 40px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 40px 100px rgba(0,0,0,.16);
+}
+
+.photo-card img {
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    object-position: center 15%;
+
+}
+
+.experience-badge {
+    position: absolute;
+
+    right: -18px;
+    bottom: 25px;
+
+    background: rgba(9,10,12,.94);
+
+    color: white;
+
+    padding: 20px 24px;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.22);
+}
+
+.experience-badge strong {
+    display: block;
+
+    color: var(--gold-light);
+
+    font-family: "DM Serif Display", serif;
+
+    font-size: 36px;
+
+    line-height: 1;
+}
+
+.experience-badge span {
+    color: rgba(255,255,255,.55);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   STATEMENT
+========================================================= */
+
+.statement {
+    background: var(--black);
+
+    color: white;
+
+    text-align: center;
+}
+
+.statement h2 {
+    max-width: 1050px;
+
+    margin: auto;
+
+    font-size: clamp(3.5rem, 7vw, 7rem);
+
+    line-height: .95;
+
+    letter-spacing: -.06em;
+}
+
+.statement h2 span {
+    color: var(--gold-light);
+}
+
+.statement p {
+    max-width: 620px;
+
+    margin: 35px auto 0;
+
+    color: rgba(255,255,255,.5);
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about {
+    background: white;
+}
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns: .7fr 1.3fr;
+
+    gap: 90px;
+
+    align-items: center;
+}
+
+.about-stat {
+    background: var(--cream);
+
+    border-radius: var(--radius);
+
+    padding: 55px;
+}
+
+.big-number {
+    font-family: "DM Serif Display", serif;
+
+    color: var(--gold);
+
+    font-size: 100px;
+
+    line-height: .8;
+}
+
+.about-stat h3 {
+    margin-top: 25px;
+
+    font-size: 13px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+}
+
+.about-stat p {
+    margin-top: 15px;
+
+    color: var(--gray);
+
+    font-size: 13px;
+}
+
+.about-copy h2 {
+    font-size: clamp(3rem, 5vw, 5.5rem);
+
+    line-height: .95;
+
+    letter-spacing: -.06em;
+
+    margin-bottom: 30px;
+}
+
+.about-copy p {
+    color: var(--gray);
+
+    max-width: 680px;
+
+    margin-bottom: 17px;
+}
+
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.services {
+    background: var(--cream);
+}
+
+.heading {
+    max-width: 760px;
+
+    margin-bottom: 60px;
+}
+
+.heading h2 {
+    font-size: clamp(3.2rem, 6vw, 6rem);
+
+    line-height: .95;
+
+    letter-spacing: -.06em;
+}
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+.card {
+    background: white;
+
+    border-radius: var(--radius);
+
+    padding: 35px;
+
+    min-height: 420px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 30px 70px rgba(0,0,0,.09);
+}
+
+.card-number {
+    color: var(--gold);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.card h3 {
+    font-family: "DM Serif Display", serif;
+
+    font-size: 38px;
+
+    line-height: .95;
+
+    margin-top: 25px;
+}
+
+.list {
+    list-style: none;
+}
+
+.list li {
+    padding: 9px 0;
+
+    border-bottom: 1px solid var(--light-gray);
+
+    color: var(--gray);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   PROPERTY
+========================================================= */
+
+.property {
+    background: var(--navy);
+
+    color: white;
+}
+
+.property h2 {
+    max-width: 900px;
+
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+
+    line-height: .95;
+
+    letter-spacing: -.06em;
+}
+
+.property-description {
+    max-width: 650px;
+
+    color: rgba(255,255,255,.52);
+
+    margin-top: 28px;
+}
+
+.workflow {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    margin-top: 70px;
+
+    border-top: 1px solid rgba(255,255,255,.12);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.workflow-item {
+    padding: 28px 18px;
+
+    border-right: 1px solid rgba(255,255,255,.12);
+}
+
+.workflow-item:last-child {
+    border-right: none;
+}
+
+.workflow-number {
+    color: var(--gold-light);
+
+    font-size: 10px;
+
+    margin-bottom: 13px;
+}
+
+.workflow-item strong {
+    font-size: 11px;
+}
+
+.chips {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 45px;
+}
+
+.chip {
+    padding: 9px 14px;
+
+    border: 1px solid rgba(255,255,255,.13);
+
+    border-radius: 100px;
+
+    color: rgba(255,255,255,.65);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   HEALTHCARE
+========================================================= */
+
+.healthcare {
+    background: #eeeae3;
+}
+
+.health-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+}
+
+.health-card {
+    background: white;
+
+    padding: 45px;
+
+    border-radius: var(--radius);
+}
+
+.health-card h3 {
+    font-family: "DM Serif Display", serif;
+
+    font-size: 40px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   WHY
+========================================================= */
+
+.why {
+    background: white;
+}
+
+.center-heading {
+    text-align: center;
+
+    max-width: 900px;
+
+    margin: auto auto 70px;
+}
+
+.center-heading h2 {
+    font-size: clamp(3.5rem, 6vw, 6rem);
+
+    line-height: .95;
+
+    letter-spacing: -.06em;
+}
+
+.why-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 12px;
+}
+
+.why-card {
+    background: var(--cream);
+
+    padding: 28px;
+
+    border-radius: 20px;
+}
+
+.why-card .number {
+    color: var(--gold);
+
+    font-weight: 800;
+
+    font-size: 10px;
+}
+
+.why-card h3 {
+    font-size: 12px;
+
+    margin: 20px 0 10px;
+}
+
+.why-card p {
+    color: var(--gray);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   TOOLS
+========================================================= */
+
+.tools {
+    background: var(--cream);
+}
+
+.tools-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 14px;
+}
+
+.tool-card {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    min-height: 210px;
+}
+
+.tool-card h3 {
+    color: var(--gold);
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+.tool-card p {
+    color: var(--gray);
+
+    font-size: 12px;
+
+    line-height: 2;
+}
+
+
+/* =========================================================
+   PORTFOLIO
+========================================================= */
+
+.portfolio {
+    background: var(--black);
+
+    color: white;
+}
+
+.portfolio-heading {
+    max-width: 800px;
+}
+
+.portfolio-heading h2 {
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+
+    line-height: .95;
+
+    letter-spacing: -.06em;
+}
+
+.portfolio-heading p {
+    max-width: 600px;
+
+    margin-top: 25px;
+
+    color: rgba(255,255,255,.5);
+}
+
+.project-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+
+    margin-top: 65px;
+}
+
+.project {
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 390px;
+
+    padding: 35px;
+
+    border-radius: var(--radius);
+
+    background:
+        linear-gradient(
+            145deg,
+            #20232a,
+            #111318
+        );
+
+    border: 1px solid rgba(255,255,255,.1);
+
+    cursor: pointer;
+
+    transition: .35s;
+}
+
+.project:hover {
+    transform: translateY(-6px);
+
+    border-color:
+        rgba(183,154,99,.5);
+}
+
+.project::after {
+    content: "";
+
+    position: absolute;
+
+    width: 240px;
+    height: 240px;
+
+    right: -100px;
+    bottom: -100px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(183,154,99,.12);
+
+    filter: blur(20px);
+}
+
+.project-number {
+    color: var(--gold-light);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    font-weight: 800;
+}
+
+.project h3 {
+    font-family: "DM Serif Display", serif;
+
+    font-size: 40px;
+
+    line-height: .95;
+
+    margin-top: 75px;
+
+    max-width: 450px;
+}
+
+.project p {
+    color: rgba(255,255,255,.5);
+
+    font-size: 12px;
+
+    max-width: 480px;
+
+    margin-top: 18px;
+}
+
+.view-project {
+    position: absolute;
+
+    right: 30px;
+    top: 30px;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    background: rgba(255,255,255,.08);
+
+    color: white;
+
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   PROJECT MODAL
+========================================================= */
+
+.modal {
+    position: fixed;
+
+    z-index: 2000;
+
+    inset: 0;
+
+    background: rgba(0,0,0,.72);
+
+    backdrop-filter: blur(15px);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    width: min(850px, 100%);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #f5f5f7;
+
+    color: var(--dark);
+
+    border-radius: 30px;
+
+    padding: 45px;
+
+    position: relative;
+}
+
+.close {
+    position: absolute;
+
+    right: 22px;
+    top: 20px;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background: #e5e5e7;
+
+    cursor: pointer;
+
+    font-size: 18px;
+}
+
+.modal-label {
+    color: var(--gold);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.modal-box h2 {
+    font-family: "DM Serif Display", serif;
+
+    font-size: 50px;
+
+    line-height: .95;
+
+    margin: 15px 0 20px;
+}
+
+.modal-box > p {
+    color: var(--gray);
+
+    max-width: 650px;
+
+    font-size: 14px;
+}
+
+.dashboard {
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    margin-top: 30px;
+
+    border: 1px solid #e6e6e8;
+}
+
+.dashboard-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+.dashboard-title {
+    font-weight: 800;
+
+    font-size: 13px;
+}
+
+.status {
+    padding: 6px 10px;
+
+    border-radius: 100px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    background: #edf7ee;
+
+    color: #39834a;
+}
+
+.table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+.table th {
+    text-align: left;
+
+    color: #999;
+
+    font-size: 9px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    padding: 10px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.table td {
+    padding: 12px 10px;
+
+    font-size: 11px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.badge {
+    display: inline-block;
+
+    padding: 5px 8px;
+
+    border-radius: 100px;
+
+    font-size: 8px;
+
+    font-weight: 700;
+}
+
+.badge-blue {
+    background: #edf3ff;
+    color: #4771c4;
+}
+
+.badge-gold {
+    background: #faf3df;
+    color: #987b37;
+}
+
+.badge-green {
+    background: #eaf7ed;
+    color: #3f8b4c;
+}
+
+.badge-red {
+    background: #fff0ef;
+    color: #b74a43;
+}
+
+.kanban {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.column {
+    background: #f5f5f7;
+
+    border-radius: 14px;
+
+    padding: 13px;
+
+    min-height: 180px;
+}
+
+.column-title {
+    font-size: 10px;
+
+    font-weight: 800;
+
+    margin-bottom: 12px;
+}
+
+.task {
+    background: white;
+
+    border: 1px solid #e8e8ea;
+
+    border-radius: 10px;
+
+    padding: 12px;
+
+    margin-bottom: 8px;
+
+    font-size: 10px;
+}
+
+.task small {
+    display: block;
+
+    color: #999;
+
+    margin-top: 5px;
+}
+
+.workflow-large {
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, 1fr);
+
+    gap: 7px;
+
+    margin-top: 30px;
+}
+
+.step {
+    background: white;
+
+    padding: 15px 8px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    border: 1px solid #e6e6e8;
+}
+
+.step strong {
+    display: block;
+
+    font-size: 9px;
+}
+
+.step span {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 8px;
+
+    color: #999;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact {
+    background: var(--cream);
+
+    text-align: center;
+
+    padding: 170px 0;
+}
+
+.contact h2 {
+    max-width: 1000px;
+
+    margin: auto;
+
+    font-size: clamp(4rem, 8vw, 8rem);
+
+    line-height: .9;
+
+    letter-spacing: -.07em;
+}
+
+.contact h2 span {
+    color: var(--gold);
+}
+
+.contact p {
+    max-width: 650px;
+
+    margin: 30px auto;
+
+    color: var(--gray);
+}
+
+.contact-links {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 30px;
+}
+
+.contact-link {
+    background: white;
+
+    border: 1px solid var(--light-gray);
+
+    padding: 12px 18px;
+
+    border-radius: 100px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition: .25s;
+}
+
+.contact-link:hover {
+    background: var(--black);
+
+    color: white;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    background: var(--black);
+
+    color: rgba(255,255,255,.4);
+
+    text-align: center;
+
+    padding: 30px;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width: 900px) {
+
+    section {
+        padding: 100px 0;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+    }
+
+    .photo-wrap {
+        margin: auto;
+
+        max-width: 600px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .workflow {
+        grid-template-columns: 1fr;
+    }
+
+    .workflow-item {
+        border-right: none;
+
+        border-bottom:
+            1px solid rgba(255,255,255,.12);
+    }
+
+    .health-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .tools-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media(max-width: 600px) {
+
+    .hero h1 {
+        font-size: 3.6rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .experience-badge {
+        right: 10px;
+        bottom: 15px;
+    }
+
+    .why-grid,
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project h3 {
+        font-size: 34px;
+    }
+
+    .modal-box {
+        padding: 30px 20px;
+    }
+
+    .modal-box h2 {
+        font-size: 40px;
+    }
+
+    .kanban {
+        grid-template-columns: 1fr;
+    }
+
+    .workflow-large {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .table {
+        min-width: 550px;
+    }
+
+    .dashboard {
+        overflow-x: auto;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     NAVIGATION
+======================================================= -->
+
+<header class="nav">
+
+    <div class="nav-inner">
+
+        <a href="#home" class="logo">
+            M<span>C</span>.
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="#about">About</a>
+
+            <a href="#services">Services</a>
+
+            <a href="#property">Property</a>
+
+            <a href="#work">Work</a>
+
+            <a href="#tools">Tools</a>
+
+        </nav>
+
+        <a href="#contact" class="nav-button">
+            Work With Me
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+
+
+<!-- ======================================================
+     HERO
+======================================================= -->
+
+<section class="hero" id="home">
+
+<div class="container">
+
+<div class="hero-grid">
+
+<div class="reveal">
+
+<div class="eyebrow">
+Remote Professional • Philippines
+</div>
+
+<h1 class="serif">
+
+Ma. Michaella
+
+<span class="gradient">
+Capio.
+</span>
+
+</h1>
+
+<p class="hero-description">
+
+Remote Property Management & Administrative Support
+Specialist helping busy teams stay organized,
+responsive, and on track.
+
+</p>
+
+<div class="hero-actions">
+
+<a href="#contact" class="btn btn-dark">
+Let's Work Together
+</a>
+
+<a href="#work" class="btn btn-light">
+View My Work
+</a>
+
+</div>
+
+</div>
+
+
+<div class="photo-wrap reveal">
+
+<div class="photo-card">
+
+<img
+src="michaella.png.png"
+alt="Ma. Michaella Capio professional portrait"
+>
+
+</div>
+
+<div class="experience-badge">
+
+<strong>8+</strong>
+
+<span>
+YEARS EXPERIENCE
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ======================================================
+     STATEMENT
+======================================================= -->
+
+<section class="statement">
+
+<div class="container reveal">
+
+<div class="eyebrow">
+The value I bring
+</div>
+
+<h2 class="serif">
+
+You don't need another person
+who simply completes tasks.
+
+<span>
+You need someone who follows through.
+</span>
+
+</h2>
+
+<p>
+
+I help keep the details organized, the communication
+moving, and the important work from falling through
+the cracks.
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ======================================================
+     ABOUT
+======================================================= -->
+
+<section class="about" id="about">
+
+<div class="container about-grid">
+
+<div class="about-stat reveal">
+
+<div class="big-number">
+8+
+</div>
+
+<h3>
+Years of Experience
+</h3>
+
+<p>
+
+Property Management<br>
+Healthcare / DME<br>
+Customer Service<br>
+Sales<br>
+Administration
+
+</p>
+
+</div>
+
+
+<div class="about-copy reveal">
+
+<div class="eyebrow">
+01 — About Me
+</div>
+
+<h2 class="serif">
+
+More than just a
+<span class="gradient">
+virtual assistant.
+</span>
+
+</h2>
+
+<p>
+
+I'm a detail-oriented remote professional with
+experience across property management, leasing,
+healthcare support, customer service, sales,
+and administration.
+
+</p>
+
+<p>
+
+I support businesses with the day-to-day work that
+keeps operations moving — from documentation and
+data entry to customer communication, vendor
+coordination, follow-ups, and administrative support.
+
+</p>
+
+<p>
+
+My approach is simple:
+
+<strong>
+stay organized, communicate clearly,
+take ownership, and follow through.
+</strong>
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ======================================================
+     SERVICES
+======================================================= -->
+
+<section class="services" id="services">
+
+<div class="container">
+
+<div class="heading reveal">
+
+<div class="eyebrow">
+02 — Services
+</div>
+
+<h2 class="serif">
+
+What can I take
+off your
+
+<span class="gradient">
+plate?
+</span>
+
+</h2>
+
+</div>
+
+
+<div class="cards">
+
+
+<div class="card reveal">
+
+<div>
+
+<div class="card-number">
+01 — PROPERTY
+</div>
+
+<h3>
+Property
+Management
+</h3>
+
+</div>
+
+<ul class="list">
+
+<li>Maintenance Coordination</li>
+<li>Tenant Communication</li>
+<li>Vendor Follow-Up</li>
+<li>Lease Preparation</li>
+<li>Document Management</li>
+<li>Warranty Claims</li>
+<li>Leasing Coordination</li>
+
+</ul>
+
+</div>
+
+
+<div class="card reveal">
+
+<div>
+
+<div class="card-number">
+02 — ADMIN
+</div>
+
+<h3>
+Administrative
+Support
+</h3>
+
+</div>
+
+<ul class="list">
+
+<li>Email Management</li>
+<li>Calendar Management</li>
+<li>Data Entry</li>
+<li>CRM Updates</li>
+<li>Document Preparation</li>
+<li>Online Research</li>
+<li>Follow-Up Management</li>
+
+</ul>
+
+</div>
+
+
+<div class="card reveal">
+
+<div>
+
+<div class="card-number">
+03 — CUSTOMER
+</div>
+
+<h3>
+Customer &
+Sales Support
+</h3>
+
+</div>
+
+<ul class="list">
+
+<li>Customer Service</li>
+<li>Inbound & Outbound Calls</li>
+<li>Lead Follow-Up</li>
+<li>Customer Retention</li>
+<li>Sales Support</li>
+<li>Email & Chat Support</li>
+<li>Complaint Resolution</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ======================================================
+     PROPERTY MANAGEMENT
+======================================================= -->
+
+<section class="property" id="property">
+
+<div class="container">
+
+<div class="eyebrow">
+03 — Property Management
+</div>
+
+<h2 class="serif reveal">
+
+I understand the work
+
+<span style="color:#b79a63;">
+behind the property.
+</span>
+
+</h2>
+
+<p class="property-description reveal">
+
+Experienced in supporting property management operations
+and coordinating between tenants, vendors, sellers,
+warranty providers, and internal teams.
+
+</p>
+
+
+<div class="workflow reveal">
+
+<div class="workflow-item">
+
+<div class="workflow-number">01</div>
+
+<strong>
+MAINTENANCE<br>
+REQUEST
+</strong>
+
+</div>
+
+<div class="workflow-item">
+
+<div class="workflow-number">02</div>
+
+<strong>
+VENDOR<br>
+ASSIGNMENT
+</strong>
+
+</div>
+
+<div class="workflow-item">
+
+<div class="workflow-number">03</div>
+
+<strong>
+FOLLOW<br>
+UP
+</strong>
+
+</div>
+
+<div class="workflow-item">
+
+<div class="workflow-number">04</div>
+
+<strong>
+RESOLUTION
+</strong>
+
+</div>
+
+<div class="workflow-item">
+
+<div class="workflow-number">05</div>
+
+<strong>
+DOCUMENTATION
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="chips">
+
+<span class="chip">AppFolio</span>
+<span class="chip">Yardi Voyager</span>
+<span class="chip">Yardi Breeze</span>
+<span class="chip">Property Meld</span>
+<span class="chip">PropertyMe</span>
+<span class="chip">TenantTech</span>
+<span class="chip">Zillow</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ======================================================
+     HEALTHCARE
+======================================================= -->
+
+<section class="healthcare">
+
+<div class="container">
+
+<div class="heading reveal">
+
+<div class="eyebrow">
+04 — Healthcare / DME
+</div>
+
+<h2 class="serif">
+
+Accuracy
+<span class="gradient">
+matters.
+</span>
+
+</h2>
+
+<p style="color:#777;margin-top:20px;max-width:600px;">
+
+Experienced in healthcare administrative support
+where accurate information, documentation,
+verification, and follow-up are essential.
+
+</p>
+
+</div>
+
+
+<div class="health-grid">
+
+
+<div class="health-card reveal">
+
+<h3>
+Patient Support
+</h3>
+
+<ul class="list">
+
+<li>Patient onboarding</li>
+<li>Patient follow-ups</li>
+<li>Re-order processing</li>
+<li>Equipment release</li>
+<li>Prescription follow-ups</li>
+
+</ul>
+
+</div>
+
+
+<div class="health-card reveal">
+
+<h3>
+Administrative Support
+</h3>
+
+<ul class="list">
+
+<li>CRM data entry</li>
+<li>Doctor verification</li>
+<li>Insurance verification</li>
+<li>Patient record updates</li>
+<li>Documentation</li>
+
+</ul>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ======================================================
+     WHY ME
+======================================================= -->
+
+<section class="why">
+
+<div class="container">
+
+<div class="center-heading reveal">
+
+<div class="eyebrow">
+05 — Why Work With Me
+</div>
+
+<h2 class="serif">
+
+The difference is
+
+<span class="gradient">
+follow-through.
+</span>
+
+</h2>
+
+</div>
+
+
+<div class="why-grid">
+
+
+<div class="why-card reveal">
+
+<div class="number">01</div>
+
+<h3>DETAIL-ORIENTED</h3>
+
+<p>
+Accurate with documents,
+records, and data.
+</p>
+
+</div>
+
+
+<div class="why-card reveal">
+
+<div class="number">02</div>
+
+<h3>COMMUNICATIVE</h3>
+
+<p>
+Comfortable working with
+tenants, vendors, customers,
+and teams.
+</p>
+
+</div>
+
+
+<div class="why-card reveal">
+
+<div class="number">03</div>
+
+<h3>PROACTIVE</h3>
+
+<p>
+Understands the importance
+of consistent follow-up.
+</p>
+
+</div>
+
+
+<div class="why-card reveal">
+
+<div class="number">04</div>
+
+<h3>ADAPTABLE</h3>
+
+<p>
+Comfortable learning new
+systems and workflows.
+</p>
+
+</div>
+
+
+<div class="why-card reveal">
+
+<div class="number">05</div>
+
+<h3>RELIABLE</h3>
+
+<p>
+Takes ownership and keeps
+assigned tasks moving.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ======================================================
+     TOOLS
+======================================================= -->
+
+<section class="tools" id="tools">
+
+<div class="container">
+
+<div class="heading reveal">
+
+<div class="eyebrow">
+06 — My Toolkit
+</div>
+
+<h2 class="serif">
+
+Tools are only useful
+when you know how to
+
+<span class="gradient">
+use them.
+</span>
+
+</h2>
+
+</div>
+
+
+<div class="tools-grid">
+
+
+<div class="tool-card reveal">
+
+<h3>
+Property Management
+</h3>
+
+<p>
+AppFolio • Yardi Voyager •
+Yardi Breeze • Property Meld •
+PropertyMe • Zillow • TenantTech
+</p>
+
+</div>
+
+
+<div class="tool-card reveal">
+
+<h3>
+Documents & Communication
+</h3>
+
+<p>
+DocuSign • PandaDoc •
+Google Workspace • SharePoint •
+Webex • Avaya
+</p>
+
+</div>
+
+
+<div class="tool-card reveal">
+
+<h3>
+Healthcare
+</h3>
+
+<p>
+Brightree • ComplaintRx •
+ZOS • CMS Data
+</p>
+
+</div>
+
+
+<div class="tool-card reveal">
+
+<h3>
+Productivity
+</h3>
+
+<p>
+Trello • Monday.com • Clockify •
+TeamLogger • Teramind •
+Grammarly • ChatGPT
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ======================================================
+     PORTFOLIO / FOUR SAMPLES
+======================================================= -->
+
+<section class="portfolio" id="work">
+
+<div class="container">
+
+<div class="portfolio-heading reveal">
+
+<div class="eyebrow">
+07 — Selected Work
+</div>
+
+<h2 class="serif">
+
+Show them what you
+can
+
+<span style="color:#b79a63;">
+do.
+</span>
+
+</h2>
+
+<p>
+
+These are demonstration projects created to show
+clients how I approach organization, follow-up,
+documentation, and workflow management.
+
+</p>
+
+</div>
+
+
+<div class="project-grid">
+
+
+<!-- PROJECT 1 -->
+
+<article
+class="project reveal"
+onclick="openProject('maintenance')"
+>
+
+<div class="project-number">
+SAMPLE 01
+</div>
+
+<div class="view-project">
+↗
+</div>
+
+<h3>
+Property Maintenance
+Tracker
+</h3>
+
+<p>
+
+A streamlined workflow for tracking tenant requests,
+vendors, estimates, schedules, and completed repairs.
+
+</p>
+
+</article>
+
+
+<!-- PROJECT 2 -->
+
+<article
+class="project reveal"
+onclick="openProject('leasing')"
+>
+
+<div class="project-number">
+SAMPLE 02
+</div>
+
+<div class="view-project">
+↗
+</div>
+
+<h3>
+Leasing &
+Document Tracker
+</h3>
+
+<p>
+
+A centralized system for keeping leases, addenda,
+signatures, seller documents, and follow-ups organized.
+
+</p>
+
+</article>
+
+
+<!-- PROJECT 3 -->
+
+<article
+class="project reveal"
+onclick="openProject('crm')"
+>
+
+<div class="project-number">
+SAMPLE 03
+</div>
+
+<div class="view-project">
+↗
+</div>
+
+<h3>
+CRM Data &
+Follow-Up System
+</h3>
+
+<p>
+
+A simple visual CRM workflow for organizing records,
+statuses, next actions, and follow-up priorities.
+
+</p>
+
+</article>
+
+
+<!-- PROJECT 4 -->
+
+<article
+class="project reveal"
+onclick="openProject('patient')"
+>
+
+<div class="project-number">
+SAMPLE 04
+</div>
+
+<div class="view-project">
+↗
+</div>
+
+<h3>
+Patient Onboarding
+Workflow
+</h3>
+
+<p>
+
+A demonstration workflow for patient intake,
+verification, documentation, and follow-up.
+
+</p>
+
+</article>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ======================================================
+     CONTACT
+======================================================= -->
+
+<section class="contact" id="contact">
+
+<div class="container reveal">
+
+<div class="eyebrow">
+Let's Connect
+</div>
+
+<h2 class="serif">
+
+Let's take some work
+off your
+
+<span>
+plate.
+</span>
+
+</h2>
+
+<p>
+
+Whether you need help with property management,
+administration, customer communication, healthcare
+support, data entry, or sales follow-ups, I'm ready
+to help keep your operations organized.
+
+</p>
+
+
+<a
+href="mailto:michaellacapio@gmail.com"
+class="btn btn-dark"
+>
+
+Start a Conversation
+
+</a>
+
+
+<div class="contact-links">
+
+<a
+href="mailto:michaellacapio@gmail.com"
+class="contact-link"
+>
+michaellacapio@gmail.com
+</a>
+
+
+<a
+href="https://www.linkedin.com/in/ma-michaella-capio-9047a235b/"
+target="_blank"
+rel="noopener noreferrer"
+class="contact-link"
+>
+LinkedIn
+</a>
+
+
+<a
+href="#home"
+class="contact-link"
+>
+Back to Top ↑
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<!-- ======================================================
+     FOOTER
+======================================================= -->
+
+<footer>
+
+© 2026 Ma. Michaella Capio
+· Remote Property Management & Administrative Support
+
+</footer>
+
+
+<!-- ======================================================
+     MODAL 1 — MAINTENANCE
+======================================================= -->
+
+<div class="modal" id="maintenance">
+
+<div class="modal-box">
+
+<button class="close"
+onclick="closeProject('maintenance')">
+×
+</button>
+
+<div class="modal-label">
+DEMONSTRATION PROJECT • 01
+</div>
+
+<h2>
+Property Maintenance Tracker
+</h2>
+
+<p>
+
+A sample maintenance coordination system designed
+to keep requests visible from the initial tenant
+report through vendor completion and final follow-up.
+
+</p>
+
+
+<div class="dashboard">
+
+<div class="dashboard-header">
+
+<div class="dashboard-title">
+Maintenance Overview
+</div>
+
+<div class="status">
+12 Active Requests
+</div>
+
+</div>
+
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Property</th>
+<th>Issue</th>
+<th>Vendor</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Oak Street #204</td>
+<td>AC not cooling</td>
+<td>CoolAir Services</td>
+<td>
+<span class="badge badge-blue">
+Scheduled
+</span>
+</td>
+</tr>
+
+<tr>
+<td>Maple Ave #18</td>
+<td>Leaking faucet</td>
+<td>Prime Plumbing</td>
+<td>
+<span class="badge badge-gold">
+Estimate
+</span>
+</td>
+</tr>
+
+<tr>
+<td>Riverside #7</td>
+<td>Broken outlet</td>
+<td>Bright Electric</td>
+<td>
+<span class="badge badge-green">
+Completed
+</span>
+</td>
+</tr>
+
+<tr>
+<td>Pine Court #12</td>
+<td>Garage issue</td>
+<td>HomePro</td>
+<td>
+<span class="badge badge-red">
+Follow-up
+</span>
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ======================================================
+     MODAL 2 — LEASING
+======================================================= -->
+
+<div class="modal" id="leasing">
+
+<div class="modal-box">
+
+<button class="close"
+onclick="closeProject('leasing')">
+×
+</button>
+
+<div class="modal-label">
+DEMONSTRATION PROJECT • 02
+</div>
+
+<h2>
+Leasing & Document Tracker
+</h2>
+
+<p>
+
+A sample document management workflow for tracking
+leases, addenda, signatures, missing documents,
+and outstanding follow-ups.
+
+</p>
+
+
+<div class="dashboard">
+
+<div class="dashboard-header">
+
+<div class="dashboard-title">
+Leasing Pipeline
+</div>
+
+<div class="status">
+8 Active Files
+</div>
+
+</div>
+
+
+<div class="kanban">
+
+<div class="column">
+
+<div class="column-title">
+DOCUMENTS NEEDED
+</div>
+
+<div class="task">
+Seller Disclosure
+<small>Oak Street #204</small>
+</div>
+
+<div class="task">
+ID Verification
+<small>Maple Ave #18</small>
+</div>
+
+</div>
+
+
+<div class="column">
+
+<div class="column-title">
+PENDING SIGNATURE
+</div>
+
+<div class="task">
+Lease Agreement
+<small>Riverside #7</small>
+</div>
+
+<div class="task">
+Addendum
+<small>Pine Court #12</small>
+</div>
+
+</div>
+
+
+<div class="column">
+
+<div class="column-title">
+COMPLETED
+</div>
+
+<div class="task">
+Lease Signed
+<small>Willow Lane #9</small>
+</div>
+
+<div class="task">
+Documents Filed
+<small>Lakeview #3</small>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ======================================================
+     MODAL 3 — CRM
+======================================================= -->
+
+<div class="modal" id="crm">
+
+<div class="modal-box">
+
+<button class="close"
+onclick="closeProject('crm')">
+×
+</button>
+
+<div class="modal-label">
+DEMONSTRATION PROJECT • 03
+</div>
+
+<h2>
+CRM Data & Follow-Up System
+</h2>
+
+<p>
+
+A visual example of how customer or lead information
+can be organized with clear statuses, next actions,
+and follow-up priorities.
+
+</p>
+
+
+<div class="dashboard">
+
+<div class="dashboard-header">
+
+<div class="dashboard-title">
+Follow-Up Dashboard
+</div>
+
+<div class="status">
+Today
+</div>
+
+</div>
+
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Contact</th>
+<th>Stage</th>
+<th>Next Action</th>
+<th>Priority</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Client A</td>
+<td>Interested</td>
+<td>Call back</td>
+<td>
+<span class="badge badge-red">
+High
+</span>
+</td>
+</tr>
+
+<tr>
+<td>Client B</td>
+<td>Qualified</td>
+<td>Send details</td>
+<td>
+<span class="badge badge-gold">
+Medium
+</span>
+</td>
+</tr>
+
+<tr>
+<td>Client C</td>
+<td>Follow-Up</td>
+<td>Email</td>
+<td>
+<span class="badge badge-blue">
+Normal
+</span>
+</td>
+</tr>
+
+<tr>
+<td>Client D</td>
+<td>Closed</td>
+<td>Archive</td>
+<td>
+<span class="badge badge-green">
+Done
+</span>
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ======================================================
+     MODAL 4 — PATIENT
+======================================================= -->
+
+<div class="modal" id="patient">
+
+<div class="modal-box">
+
+<button class="close"
+onclick="closeProject('patient')">
+×
+</button>
+
+<div class="modal-label">
+DEMONSTRATION PROJECT • 04
+</div>
+
+<h2>
+Patient Onboarding Workflow
+</h2>
+
+<p>
+
+A demonstration of how patient onboarding tasks can
+be organized so each stage is visible and outstanding
+requirements are easy to identify.
+
+</p>
+
+
+<div class="workflow-large">
+
+<div class="step">
+
+<strong>
+NEW PATIENT
+</strong>
+
+<span>
+Intake
+</span>
+
+</div>
+
+<div class="step">
+
+<strong>
+DATA VERIFIED
+</strong>
+
+<span>
+CRM
+</span>
+
+</div>
+
+<div class="step">
+
+<strong>
+DOCTOR
+</strong>
+
+<span>
+Verification
+</span>
+
+</div>
+
+<div class="step">
+
+<strong>
+INSURANCE
+</strong>
+
+<span>
+Eligibility
+</span>
+
+</div>
+
+<div class="step">
+
+<strong>
+DOCUMENTS
+</strong>
+
+<span>
+Complete
+</span>
+
+</div>
+
+<div class="step">
+
+<strong>
+READY
+</strong>
+
+<span>
+Release
+</span>
+
+</div>
+
+</div>
+
+
+<div class="dashboard">
+
+<div class="dashboard-header">
+
+<div class="dashboard-title">
+Patient Queue
+</div>
+
+<div class="status">
+Sample Data
+</div>
+
+</div>
+
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Patient</th>
+<th>Stage</th>
+<th>Outstanding</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Patient 001</td>
+<td>Doctor Verification</td>
+<td>Office Notes</td>
+<td>
+<span class="badge badge-gold">
+Pending
+</span>
+</td>
+</tr>
+
+<tr>
+<td>Patient 002</td>
+<td>Insurance</td>
+<td>None</td>
+<td>
+<span class="badge badge-green">
+Verified
+</span>
+</td>
+</tr>
+
+<tr>
+<td>Patient 003</td>
+<td>Documentation</td>
+<td>Prescription</td>
+<td>
+<span class="badge badge-red">
+Needed
+</span>
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   SCROLL ANIMATION
+========================================================= */
+
+const observer =
+new IntersectionObserver(
+(entries) => {
+
+entries.forEach(entry => {
+
+if (entry.isIntersecting) {
+
+entry.target.classList.add("visible");
+
+}
+
+});
+
+},
+{
+threshold: .12
+}
+);
+
+
+document
+.querySelectorAll(".reveal")
+.forEach(element => {
+
+observer.observe(element);
+
+});
+
+
+/* =========================================================
+   PORTFOLIO MODALS
+========================================================= */
+
+function openProject(id) {
+
+const modal =
+document.getElementById(id);
+
+if (modal) {
+
+modal.classList.add("active");
+
+document.body.style.overflow = "hidden";
+
+}
+
+}
+
+
+function closeProject(id) {
+
+const modal =
+document.getElementById(id);
+
+if (modal) {
+
+modal.classList.remove("active");
+
+document.body.style.overflow = "";
+
+}
+
+}
+
+
+/* =========================================================
+   CLOSE WHEN CLICKING OUTSIDE
+========================================================= */
+
+document
+.querySelectorAll(".modal")
+.forEach(modal => {
+
+modal.addEventListener("click", function(event) {
+
+if (event.target === modal) {
+
+modal.classList.remove("active");
+
+document.body.style.overflow = "";
+
+}
+
+});
+
+});
+
+
+/* =========================================================
+   ESCAPE KEY
+========================================================= */
+
+document.addEventListener("keydown", function(event) {
+
+if (event.key === "Escape") {
+
+document
+.querySelectorAll(".modal.active")
+.forEach(modal => {
+
+modal.classList.remove("active");
+
+});
+
+document.body.style.overflow = "";
+
+}
+
+});
+
+</script>
+
+
+</body>
+</html>
